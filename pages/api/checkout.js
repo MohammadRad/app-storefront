@@ -10,17 +10,14 @@ export default async function handler(req, res) {
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       line_items: [
-        {
-          price: process.env.STRIPE_PRICE_ID,
-          quantity,
-        },
+        { price: process.env.STRIPE_PRICE_ID, quantity }
       ],
-      success_url: `${process.env.NEXT_PUBLIC_DOMAIN}/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.NEXT_PUBLIC_DOMAIN}/cancel`,
+      success_url: `${process.env.NEXT_PUBLIC_DOMAIN || 'http://localhost:3000'}/success`,
+      cancel_url: `${process.env.NEXT_PUBLIC_DOMAIN || 'http://localhost:3000'}/cancel`
     });
     return res.status(200).json({ url: session.url });
-  } catch (error) {
-    console.error(error);
-    return res.status(error.statusCode || 500).json({ error: error.message });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'Stripe error' });
   }
 }
