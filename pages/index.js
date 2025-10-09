@@ -10,7 +10,7 @@ export default function Home() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ quantity: 1 }),
-      });
+     
       const data = await res.json();
       if (data.url) {
         window.location.href = data.url;
