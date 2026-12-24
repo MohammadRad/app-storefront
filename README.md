@@ -1,23 +1,21 @@
 # App Storefront
-Live: https://your-deploy-link  
-Repo Topics: nextjs, stripe, vercel
 
-## Tech Stack
-Next.js · React · Node · Stripe (Checkout) · Vercel
+A Next.js and React storefront prototype that demonstrates creating a Stripe Checkout session from a server-side API route.
 
-## Run Locally
+## Run locally
 
 ```bash
 npm install
-cp .env.example .env  # مقادیر را پر کنید
+cp .env.example .env.local
 npm run dev
 ```
-```
 
-## Deploy
+Configure `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID` and `NEXT_PUBLIC_DOMAIN` using Stripe **test-mode** values. Keep the secret key on the server and never commit real credentials.
 
-- Vercel: Import Repo → Set Environment Variables → Deploy
+Open http://localhost:3000. Validate the build with `npm run build`.
 
-## Notes
+## Scope
 
-- No secrets in git! از ENV استفاده کنید.
+The prototype includes a simple purchase page, a checkout session route, and success/cancel pages. The success-page redirect alone does not establish that a payment succeeded. Before accepting real payments, add verified webhook processing, order storage, dependency review and integration tests.
+
+MIT license.
